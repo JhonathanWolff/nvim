@@ -130,3 +130,9 @@ vim.keymap.set("n", "<leader>qd", function() persist.stop() end,{desc="stop Sess
 vim.api.nvim_set_keymap('t', '<Esc>', '<C-\\><C-n>:FloatermToggle<CR>', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('t', '<C-t>', '<C-\\><C-n>:FloatermToggle<CR>', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n', '<C-t>', ':FloatermToggle<CR>', { noremap = true, silent = true })
+
+local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+vim.keymap.set('n', '<Esc>', function()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  vim.cmd.nohlsearch()
+end, { silent = true, desc = "Clear multicursor + hlsearch" })
