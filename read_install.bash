@@ -7,7 +7,7 @@ sudo apt install ripgrep bat fd-find wget curl vim software-properties-common bu
 sudo npm install -g n && sudo n stable && sudo npm install tree-sitter-cli -g
 
 cd $HOME
-NVIM_VERSION="0.12.0"
+NVIM_VERSION="0.13.0"
 
 wget "https://github.com/neovim/neovim/releases/download/v${NVIM_VERSION}/nvim-linux-x86_64.tar.gz"
 tar -xf nvim-linux-x86_64
