@@ -1,6 +1,7 @@
-return {
-    "brenoprata10/nvim-highlight-colors",
-	config = function()
-        require('nvim-highlight-colors').setup({})
-	end,
-}
+-- do return end
+
+vim.pack.add({
+    "https://github.com/brenoprata10/nvim-highlight-colors",
+})
+
+require("nvim-highlight-colors").setup({})

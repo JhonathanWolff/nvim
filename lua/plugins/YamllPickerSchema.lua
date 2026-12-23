@@ -1,12 +1,9 @@
-return {
-  name = "YamllPickerSchema",
-  dir = vim.fn.stdpath("config") .. "/custom_plugins",
-  lazy = false,
-  dependencies = {
-    "nvim-telescope/telescope.nvim",
-  },
-  opts = {},
-  config = function(_, opts)
-    require("YamllPickerSchema").setup(opts)
-  end,
-}
+-- do return end
+
+vim.pack.add({
+    "https://github.com/nvim-lua/plenary.nvim",
+    "https://github.com/nvim-telescope/telescope.nvim",
+})
+
+vim.opt.rtp:append(vim.fn.stdpath("config") .. "/custom_plugins")
+require("YamllPickerSchema").setup({})

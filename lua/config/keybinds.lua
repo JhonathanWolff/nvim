@@ -90,8 +90,7 @@ vim.keymap.set('n', '<C-d>', '<C-d>zz', { desc = 'Big Jump', silent = true })
 vim.keymap.set('n', '<C-u>', '<C-u><CR>zz', { desc = 'Big Jump', silent = true })
 
 
--- Debugger keymaps live in the nvim-dap plugin spec (lua/plugins/vim_dap.lua)
--- so they lazy-load dap only on first press.
+-- Debugger keymaps: lua/plugins/vim_dap.lua
 
 
 -- quick fix
@@ -123,13 +122,6 @@ vim.keymap.set("n", "<leader>qS", function() persist.select() end,{desc="Picker 
 
 vim.keymap.set("n", "<leader>qd", function() persist.stop() end,{desc="stop Session Save on exit"})
 
-
--- float term
---
---vim.keymap.set('t', '<Esc>', [[<C-\><C-n>]], { navigate = true })
-vim.api.nvim_set_keymap('t', '<Esc>', '<C-\\><C-n>:FloatermToggle<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('t', '<C-t>', '<C-\\><C-n>:FloatermToggle<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<C-t>', ':FloatermToggle<CR>', { noremap = true, silent = true })
 
 local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
 vim.keymap.set('n', '<Esc>', function()

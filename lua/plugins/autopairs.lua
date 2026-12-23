@@ -1,8 +1,7 @@
-return 
-{
-    'windwp/nvim-autopairs',
-    event = "InsertEnter",
-    config = true
-    -- use opts = {} for passing setup options
-    -- this is equivalent to setup({}) function
-}
+-- do return end
+
+vim.pack.add({
+    "https://github.com/windwp/nvim-autopairs",
+})
+
+require("nvim-autopairs").setup({})

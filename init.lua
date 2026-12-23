@@ -3,7 +3,7 @@ vim.opt.termguicolors = true
 vim.opt.wrap = false
 
 vim.g.mapleader = " "
-vim.g.maplocalleader = " "
+vim.g.maplocalleader = "\\"
 vim.opt.number = true
 vim.opt.relativenumber = true
 
@@ -12,11 +12,9 @@ vim.opt.relativenumber = true
 vim.opt.cursorline = true
 
 
-require("config.lazy")
+require("plugins")
 require("config.keybinds")
 
-
-vim.cmd.colorscheme "catppuccin"
 
 require("config.clipboard")
 --vim.opt.clipboard = "unnamedplus"
@@ -31,10 +29,6 @@ vim.o.autoindent = true
 
 -- remove tab winbar
 vim.opt.showtabline = 0
-
-
--- Dap adapters are configured lazily inside the nvim-dap plugin spec
--- (lua/plugins/vim_dap.lua), loaded on first <leader>d keypress.
 
 
 --auto CMD

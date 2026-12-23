@@ -1,9 +1,7 @@
-return
-{
-    'numToStr/Comment.nvim',
-    event = "VeryLazy",
-    opts = {
-        -- add any options here
-    }
-}
+-- do return end
 
+vim.pack.add({
+    "https://github.com/numToStr/Comment.nvim",
+})
+
+require("Comment").setup({})

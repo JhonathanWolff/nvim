@@ -1,28 +1,20 @@
-return
-{
-  'stevearc/conform.nvim',
-  event = { "BufWritePre" },
-  cmd = { "ConformInfo" },
-  keys = {
-    { "<leader>F", function() require("conform").format({ lsp_fallback = true }) end, desc = "Format file" },
-  },
-  ---@module "conform"
-  ---@type conform.setupOpts
-  opts = {},
-  config = function ()
+-- do return end
 
-        require("conform").setup({
-          formatters_by_ft = {
-            lua = { "stylua" },
-            python = { "autopep8" },
-            bash = {"shfmt"},
-            sh = {"shfmt"},
-            zsh = {"beautysh"}
-            -- javascript = { "prettierd", "prettier", stop_after_first = true },
-          },
-        })
+vim.pack.add({
+    "https://github.com/stevearc/conform.nvim",
+})
 
-        vim.keymap.set("n", "<leader>F", function() require("conform").format({ lsp_fallback = true }) end, { desc = "Format file" })
+require("conform").setup({
+    formatters_by_ft = {
+        lua = { "stylua" },
+        python = { "autopep8" },
+        bash = { "shfmt" },
+        sh = { "shfmt" },
+        zsh = { "beautysh" },
+        -- javascript = { "prettierd", "prettier", stop_after_first = true },
+    },
+})
 
-  end
-}
+vim.keymap.set("n", "<leader>F", function()
+    require("conform").format({ lsp_fallback = true })
+end, { desc = "Format file" })

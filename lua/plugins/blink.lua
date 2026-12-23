@@ -1,18 +1,11 @@
-return {
-  'saghen/blink.cmp',
-  -- optional: provides snippets for the snippet source
-  dependencies = { 'rafamadriz/friendly-snippets' },
+-- do return end
 
-  -- use a release tag to download pre-built binaries
-  version = '1.*',
-  -- AND/OR build from source, requires nightly: https://rust-lang.github.io/rustup/concepts/channels.html#working-with-nightly-rust
-  -- build = 'cargo build --release',
-  -- If you use nix, you can build from source using latest nightly rust with:
-  -- build = 'nix run .#build-plugin',
+vim.pack.add({
+    "https://github.com/rafamadriz/friendly-snippets",
+    { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
+})
 
-  ---@module 'blink.cmp'
-  ---@type blink.cmp.Config
-  opts = {
+require("blink.cmp").setup({
     -- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
     -- 'super-tab' for mappings similar to vscode (tab to accept)
     -- 'enter' for enter to accept
@@ -25,40 +18,45 @@ return {
     -- C-k: Toggle signature help (if signature.enabled = true)
     --
     -- See :h blink-cmp-config-keymap for defining your own keymap
-    keymap = { preset = 'super-tab' },
+    keymap = { preset = "super-tab" },
 
     appearance = {
-      -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
-      -- Adjusts spacing to ensure icons are aligned
-      nerd_font_variant = 'mono'
+        -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
+        -- Adjusts spacing to ensure icons are aligned
+        nerd_font_variant = "mono",
     },
 
     -- Exibe automaticamente o popup lateral de documentação/descrição ao selecionar itens
     completion = {
-      documentation = {
-        auto_show = true,
-        auto_show_delay_ms = 200,
-        window = {
-          border = 'rounded',
+        documentation = {
+            auto_show = true,
+            auto_show_delay_ms = 200,
+            window = {
+                border = "rounded",
+            },
         },
-      },
     },
 
-    -- Default list of enabled providers defined so that you can extend it
-    -- elsewhere in your config, without redefining it, due to `opts_extend`
     sources = {
-      default = { 'lsp', 'path', 'snippets', 'buffer' },
-      providers = {
-        snippets = {
-          transform_items = function(_, items)
-            return vim.tbl_filter(function(item)
-              if item.kind ~= require('blink.cmp.types').CompletionItemKind.Snippet then return true end
-              local text = item.insertText or (item.textEdit and item.textEdit.newText)
-              return not text or pcall(vim.lsp._snippet_grammar.parse, text)
-            end, items)
-          end,
+        default = { "lazydev", "lsp", "path", "snippets", "buffer" },
+        providers = {
+            lazydev = {
+                name = "LazyDev",
+                module = "lazydev.integrations.blink",
+                score_offset = 100,
+            },
+            snippets = {
+                transform_items = function(_, items)
+                    return vim.tbl_filter(function(item)
+                        if item.kind ~= require("blink.cmp.types").CompletionItemKind.Snippet then
+                            return true
+                        end
+                        local text = item.insertText or (item.textEdit and item.textEdit.newText)
+                        return not text or pcall(vim.lsp._snippet_grammar.parse, text)
+                    end, items)
+                end,
+            },
         },
-      },
     },
 
     -- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
@@ -66,7 +64,5 @@ return {
     -- when the Rust fuzzy matcher is not available, by using `implementation = "prefer_rust"`
     --
     -- See the fuzzy documentation for more information
-    fuzzy = { implementation = "prefer_rust_with_warning" }
-  },
-  opts_extend = { "sources.default" }
-}
+    fuzzy = { implementation = "prefer_rust_with_warning" },
+})
